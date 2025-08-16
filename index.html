@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vigneshwar Patcheappane - Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Subtle gradient background for a more modern look */
+            background: linear-gradient(to right bottom, #e0f2fe, #f0f9ff); /* Light blue to very light blue */
+            color: #374151; /* Darker text color */
+            min-height: 100vh; /* Ensure body takes full viewport height */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem; /* Add padding for smaller screens */
+        }
+        .container {
+            max-width: 900px; /* Slightly wider container for more space */
+            width: 100%;
+            background-color: #ffffff;
+            padding: 2.5rem; /* Increased padding */
+            border-radius: 1.5rem; /* More rounded corners for a softer look */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* More prominent shadow */
+        }
+        h1 {
+            color: #1f2937; /* Even darker heading color */
+            margin-bottom: 0.5rem;
+        }
+        h2 {
+            color: #1f2937;
+            border-bottom: 2px solid #e5e7eb; /* Light gray border for separation */
+            padding-bottom: 0.75rem; /* More padding below for better spacing */
+            margin-bottom: 2rem; /* More margin below for clear section breaks */
+            font-size: 1.875rem; /* Larger font size for section titles */
+            font-weight: 600; /* Semi-bold */
+        }
+        .section-item {
+            margin-bottom: 1.5rem; /* More space between items within a section */
+        }
+        .bullet-point {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.6; /* Better readability */
+        }
+        .link {
+            color: #3b82f6; /* Blue for links */
+            text-decoration: none;
+            transition: color 0.3s ease, text-decoration 0.3s ease; /* Smooth transition */
+        }
+        .link:hover {
+            color: #2563eb; /* Darker blue on hover */
+            text-decoration: underline;
+        }
+        .rounded-box {
+            border-radius: 1rem; /* Consistent rounded corners for sections */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effects */
+        }
+        .rounded-box:hover {
+            transform: translateY(-3px); /* Slight lift on hover */
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+        }
+        .profile-photo-container {
+            width: 120px; /* Size of the photo */
+            height: 120px;
+            border-radius: 50%; /* Make it perfectly circular */
+            overflow: hidden; /* Hide anything outside the circle */
+            border: 4px solid #a7d0ff; /* Light blue border */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Shadow for the photo */
+            margin: 0 auto 1.5rem auto; /* Center and add margin below */
+            background-color: #e0f7fa; /* Placeholder background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.875rem;
+            color: #607d8b;
+            text-align: center;
+        }
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensure image covers the area without distortion */
+            display: block;
+        }
+        .skill-category {
+            background-color: #f0f9ff; /* Very light blue for skill categories */
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin-bottom: 0.75rem; /* Margin between categories in a grid cell */
+        }
+        .skill-category h3 {
+            font-weight: 600;
+            color: #1d4ed8; /* Darker blue for category titles */
+            margin-bottom: 0.5rem;
+            font-size: 1.125rem;
+        }
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem; /* Space between skill tags */
+        }
+        .skill-tag {
+            background-color: #bfdbfe; /* Lighter blue for skill tags */
+            color: #1e40af; /* Dark blue text for tags */
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex; /* Allow content inside to align */
+            align-items: center; /* Vertically align items */
+            gap: 0.25rem; /* Space between text and stars */
+        }
+        .star-icon {
+            width: 14px; /* Size of the star SVG */
+            height: 14px;
+            fill: #facc15; /* Gold color for filled stars */
+        }
+        .star-icon.empty {
+            fill: #d1d5db; /* Light gray for empty stars */
+        }
+    </style>
+    <script>
+        // Function to generate star icons based on rating
+        function generateStars(rating) {
+            let starsHtml = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    starsHtml += `<svg class="star-icon" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.425 8.214 1.192-5.95 5.795 1.403 8.188L12 18.295l-7.335 3.856 1.403-8.188-5.95-5.795 8.214-1.192L12 .587z"/></svg>`;
+                } else {
+                    starsHtml += `<svg class="star-icon empty" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.425 8.214 1.192-5.95 5.795 1.403 8.188L12 18.295l-7.335 3.856 1.403-8.188-5.95-5.795 8.214-1.192L12 .587z"/></svg>`;
+                }
+            }
+            return starsHtml;
+        }
+
+        // Data for skills with ratings
+        const programmingSkills = [
+            { name: "Python", rating: 5 },
+            { name: "SQL", rating: 4 },
+            { name: "Java", rating: 4 },
+            { name: "C", rating: 3 },
+            { name: "R", rating: 3 },
+            { name: "HTML", rating: 4 }
+        ];
+
+        const webFrameworkSkills = [
+            { name: "Angular 16", rating: 4 },
+            { name: "Java Spring Boot 3.5.0", rating: 4 },
+            { name: ".NET 8 (C#)", rating: 3 },
+            { name: "Node.js", rating: 3 }
+        ];
+
+        const dataBITools = [
+            { name: "Power BI", rating: 4 },
+            { name: "Tableau", rating: 3 },
+            { name: "MATLAB", rating: 3 }
+        ];
+
+        const cloudDevOps = [
+            { name: "AWS S3", rating: 3 },
+            { name: "AWS EC2", rating: 3 },
+            { name: "Docker", rating: 3 },
+            { name: "CI/CD Pipelines", rating: 3 }
+        ];
+
+        const databases = [
+            { name: "MySQL 8", rating: 4 },
+            { name: "phpMyAdmin", rating: 4 },
+            { name: "Stored Procedures", rating: 3 }
+        ];
+
+        const conceptsMethodologies = [
+            { name: "JWT Authentication", rating: 4 },
+            { name: "RBAC", rating: 4 },
+            { name: "Factory Pattern", rating: 3 },
+            { name: "AI/ML Concepts", rating: 3 },
+            { name: "Prompt Engineering", rating: 3 }
+        ];
+
+        const languageSkills = [
+            { name: "English (Full professional proficiency)", rating: 5 },
+            { name: "Tamil (Native or bilingual proficiency)", rating: 5 }
+        ];
+
+        // Render skills on page load
+        window.onload = function() {
+            function renderSkills(containerId, skillsArray) {
+                const container = document.getElementById(containerId);
+                let html = '';
+                skillsArray.forEach(skill => {
+                    html += `<span class="skill-tag">${skill.name} ${generateStars(skill.rating)}</span>`;
+                });
+                container.innerHTML = html;
+            }
+
+            renderSkills('programming-languages-list', programmingSkills);
+            renderSkills('web-frameworks-list', webFrameworkSkills);
+            renderSkills('data-bi-tools-list', dataBITools);
+            renderSkills('cloud-devops-list', cloudDevOps);
+            renderSkills('databases-list', databases);
+            renderSkills('concepts-methodologies-list', conceptsMethodologies);
+            renderSkills('language-skills-list', languageSkills);
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="mb-8 text-center">
+            <!-- Profile Photo Container -->
+            <div class="profile-photo-container">
+                <!-- Replace 'https://placehold.co/120x120/a7d0ff/ffffff?text=Your+Photo' with your actual passport-size photo URL -->
+                <!-- Make sure your photo is close to a square aspect ratio for best results -->
+                <img src="vignesh.jpg" alt="Vigneshwar Patcheappane" class="profile-photo">
+            </div>
+
+            <h1 class="text-4xl font-extrabold mb-2">VIGNESHWAR PATCHEAPPANE</h1>
+            <p class="text-lg text-gray-600 mb-4">USA: Tempe, AZ</p>
+            <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-gray-700">
+                <span><a href="tel:+14808693939" class="link">+1-480-869-3939</a></span>
+                <span><a href="mailto:vpatchea@asu.edu" class="link">vpatchea@asu.edu</a></span>
+                <span><a href="https://www.linkedin.com/in/vigneshwar-patcheappane-1a9180273/" target="_blank" class="link">LinkedIn</a></span>
+                <span><a href="https://github.com/vignxhhh" target="_blank" class="link">GitHub</a></span>
+            </div>
+        </header>
+
+        <!-- Summary Section -->
+        <section class="mb-8 p-6 bg-gray-50 rounded-box">
+            <h2 class="text-2xl font-semibold mb-4">Summary</h2>
+            <p class="leading-relaxed">
+                A highly driven and aspiring **Computer Systems Engineer** with a strong foundation in **full-stack development**, data analysis, and emerging technologies. Proficient in a wide array of programming languages and frameworks including **Python, Java Spring Boot, Angular, and .NET**, backed by practical experience in developing scalable and secure systems like a Document Management System. Recognized for academic excellence (Dean's List) and a collaborative mindset, I am eager to apply theoretical knowledge and robust engineering skills to solve complex challenges and contribute innovative solutions in a dynamic team environment. My keen interest in **AI, Machine Learning, and Data fields** drives my commitment to continuous learning and staying at the forefront of technological advancements.
+            </p>
+        </section>
+
+        <!-- Education Section -->
+        <section class="mb-8 p-6 bg-gray-50 rounded-box">
+            <h2 class="text-2xl font-semibold mb-4">Education</h2>
+            <div class="section-item">
+                <h3 class="text-xl font-medium">Arizona State University</h3>
+                <p class="text-gray-600 mb-2">Aug 2024 - May 2028</p>
+                <p class="font-medium">Bachelor of Computer Systems Engineering (BSE)</p>
+                <p>GPA: 3.83/4.0</p>
+                <ul class="list-none p-0 mt-2">
+                    <li class="bullet-point">Achievements: Dean's List: Fall 2024, Spring 2025</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Technical Skills Matrix Section -->
+        <section class="mb-8 p-6 bg-gray-50 rounded-box">
+            <h2 class="text-2xl font-semibold mb-4">Technical Skills Matrix</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Programming Languages -->
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-list" id="programming-languages-list">
+                        <!-- Skills will be injected here by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Web Technologies & Frameworks -->
+                <div class="skill-category">
+                    <h3>Web & Frameworks</h3>
+                    <div class="skill-list" id="web-frameworks-list">
+                        <!-- Skills will be injected here by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Data & BI Tools -->
+                <div class="skill-category">
+                    <h3>Data & BI Tools</h3>
+                    <div class="skill-list" id="data-bi-tools-list">
+                        <!-- Skills will be injected here by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Cloud & DevOps -->
+                <div class="skill-category">
+                    <h3>Cloud & DevOps</h3>
+                    <div class="skill-list" id="cloud-devops-list">
+                        <!-- Skills will be injected here by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Databases -->
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <div class="skill-list" id="databases-list">
+                        <!-- Skills will be injected here by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Concepts & Methodologies -->
+                <div class="skill-category">
+                    <h3>Concepts & Methodologies</h3>
+                    <div class="skill-list" id="concepts-methodologies-list">
+                        <!-- Skills will be injected here by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Languages -->
+                <div class="skill-category">
+                    <h3>Languages</h3>
+                    <div class="skill-list" id="language-skills-list">
+                        <!-- Skills will be injected here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="mb-8 p-6 bg-gray-50 rounded-box">
+            <h2 class="text-2xl font-semibold mb-4">Projects</h2>
+            <div class="section-item">
+                <h3 class="text-xl font-medium">Document Management System - Technical Documentation</h3>
+                <p class="text-gray-600 mb-2">May 2025 - Aug 2025</p>
+                <ul class="list-none p-0">
+                    <li class="bullet-point">Engineered a secure, scalable Document Management System (DMS) leveraging <strong>Angular 16</strong> for a clean and neat UI, <strong>Java Spring Boot 3.5.0</strong> for backend services, and a <strong>.NET 8 Windows service (using C#)</strong> for seamless integration and synchronization with AWS S3.</li>
+                    <li class="bullet-point">Designed and enforced role-based access control (RBAC) with <strong>JWT authentication</strong> and AES-encrypted credentials for secure document and bucket operations, including the implementation of <strong>stored procedures</strong> for efficient database interactions.</li>
+                    <li class="bullet-point">Integrated <strong>MySQL 8 (managed via phpMyAdmin for simplified access)</strong> for robust data storage and utilized <strong>AWS S3 bucket</strong> for scalable document storage.</li>
+                    <li class="bullet-point">Streamlined cloud deployment through AWS EC2, <strong>Docker containerization</strong>, and CI/CD pipelines, incorporating automated S3 backups and disaster recovery protocols.</li>
+                    <li class="bullet-point">Gained hands-on experience in the entire application development and deployment lifecycle, from setup to production.</li>
+                    <li class="bullet-point">Applied the <strong>Factory Pattern</strong> in the system design for flexible object creation.</li>
+                </ul>
+            </div>
+            <div class="section-item mt-6">
+                <h3 class="text-xl font-medium">Certifications</h3>
+                <ul class="list-none p-0">
+                    <li class="bullet-point"><strong>DataCamp:</strong> Python, Java, R, BI, Tableau, Generative AI Concepts, ChatGPT, Prompt Engineering, AI Strategy, AI in Business</li>
+                    <li class="bullet-point"><strong>StackSkills:</strong> Image Detection App from Scratch using Machine Learning, Advanced Business Writing in English</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Work Experience Section -->
+        <section class="mb-8 p-6 bg-gray-50 rounded-box">
+            <h2 class="text-2xl font-semibold mb-4">Work Experience</h2>
+            <div class="section-item">
+                <h3 class="text-xl font-medium">AmCham Abu Dhabi | Technical Intern</h3>
+                <p class="text-gray-600 mb-2">May 2025 - Aug 2025</p>
+                <ul class="list-none p-0">
+                    <li class="bullet-point">Conducted a comprehensive data audit to ensure accuracy, completeness, and integrity of organizational records, enabling informed decision-making.</li>
+                    <li class="bullet-point">Designed and developed an executive-level dashboard using PowerBI to present key performance metrics and insights to the Board of Directors for strategic planning.</li>
+                    <li class="bullet-point">Built a customized ChatGPT-powered solution to streamline internal and external communications, enhancing operational efficiency at AmCham Abu Dhabi.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Extra-Curriculars Section -->
+        <section class="mb-8 p-6 bg-gray-50 rounded-box">
+            <h2 class="text-2xl font-semibold mb-4">Extra-Curriculars</h2>
+            <div class="section-item">
+                <h3 class="text-xl font-medium">ASU Tennis Club | Club Member</h3>
+                <p class="text-gray-600 mb-2">Aug 2025</p>
+                <ul class="list-none p-0">
+                    <li class="bullet-point">Part of the ASU Tennis Club, Participated in competitive and recreational play, developing leadership and collaborative skills.</li>
+                </ul>
+            </div>
+            <div class="section-item mt-6">
+                <h3 class="text-xl font-medium">Mubadala Abu Dhabi, UAE | Mubadala Tennis Tournament Organizer Support</h3>
+                <p class="text-gray-600 mb-2">Dec 2021 - Dec 2022</p>
+                <ul class="list-none p-0">
+                    <li class="bullet-point">Assisted in the successful execution of tournament operations, ensuring smooth coordination of matches and player logistics.</li>
+                    <li class="bullet-point">Collaborated closely with tournament officials and supported top-ranked professional players during on-court and off-court activities.</li>
+                    <li class="bullet-point">Gained hands-on experience in high-pressure, fast-paced event management and international sporting events.</li>
+                </ul>
+            </div>
+            <div class="section-item mt-6">
+                <h3 class="text-xl font-medium">Emirates Environmental Group, UAE | EEG Neighborhood Recycling Project</h3>
+                <p class="text-gray-600 mb-2">Jun 2022 - Sep 2022</p>
+                <ul class="list-none p-0">
+                    <li class="bullet-point">Actively contributed to environmental sustainability by collecting 380 kg of paper for recycling. Aiming to promote community involvement in reducing waste and protecting the environment.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
